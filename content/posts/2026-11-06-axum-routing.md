@@ -1,5 +1,5 @@
 +++
-title = "axum 路由笔记：类型能管的和管不了的"
+title = "axum 路由笔记：利用类型处理路由"
 date = 2026-11-06
 
 [taxonomies]
