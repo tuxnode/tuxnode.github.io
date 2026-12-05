@@ -1,7 +1,20 @@
 /* Site-level additions on top of the still theme. */
 
+:root {
+  --content-width: 960px;
+}
+
+/* Widen the reading column while keeping paragraphs comfortable. */
+body {
+  max-width: var(--content-width);
+}
+
+.post {
+  max-width: var(--content-width);
+}
+
 .site-header {
-  max-width: 640px;
+  max-width: var(--content-width);
   margin: 0 auto;
   padding: 1.5rem 0.5rem 0;
 }
@@ -23,7 +36,7 @@
 }
 
 .site-footer {
-  max-width: 640px;
+  max-width: var(--content-width);
   margin: 0 auto;
   padding: 0 0.5rem 4rem;
   font-size: 0.85rem;
@@ -72,6 +85,30 @@ pre code {
   border-radius: 0;
   background: transparent;
   color: inherit;
+}
+
+/* Code blocks fill the article width and scroll horizontally when needed. */
+.post-content pre {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.post-content pre::-webkit-scrollbar {
+  height: 8px;
+}
+
+.post-content pre::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+.post-content pre code {
+  white-space: pre;
 }
 
 @media (prefers-color-scheme: dark) {
