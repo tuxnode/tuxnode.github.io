@@ -2,7 +2,7 @@ name: Link check
 
 on:
   push:
-    branches: ["master"]
+    branches: ["main"]
     paths:
       - "content/**"
       - ".lychee.toml"
@@ -79,7 +79,7 @@ jobs:
           {
             echo "# 死链清单"
             echo
-            echo "> 本 issue 由 [\`.github/workflows/lychee.yaml\`](${repo_url}/blob/master/.github/workflows/lychee.yaml) 自动维护，"
+            echo "> 本 issue 由 [\`.github/workflows/lychee.yaml\`](${repo_url}/blob/main/.github/workflows/lychee.yaml) 自动维护，"
             echo "> 每次运行会覆盖正文，请勿手动编辑。"
             echo
             echo "| 项目 | 值 |"

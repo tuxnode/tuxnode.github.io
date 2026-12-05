@@ -30,7 +30,7 @@ lychee --root-dir "$PWD/static" './content/**/*.md'
 - **Theme is a submodule**: `themes/still` must be initialized before build. If `zola build` fails with a missing theme, run `git submodule update --init --recursive`.
 - **Theme is upstream**: avoid editing `themes/still`. Site overrides live in `templates/`, `static/`, and `config.toml`.
 - **No lint/test/typecheck**: This is a blog. Verify changes with `zola build` (or `zola serve`) and visual inspection. `zola check --skip-external-links` and the lychee workflow are the closest thing to tests.
-- **Dead links go to issue #4**: Every push to `master` touching `content/`, `.lychee.toml` (plus any PR) runs lychee on `content/**/*.md` and overwrites the body of issue #4 with the current dead-link report. It never blocks the Pages deploy. 403/429 count as reachable (anti-bot / rate limiting), see `.lychee.toml`.
+- **Dead links go to issue #4**: Every push to `main` touching `content/`, `.lychee.toml` (plus any PR) runs lychee on `content/**/*.md` and overwrites the body of issue #4 with the current dead-link report. It never blocks the Pages deploy. 403/429 count as reachable (anti-bot / rate limiting), see `.lychee.toml`.
 - **`.zola_build.lock`** is ignored in git. Delete it if Zola complains about a stale lock.
 - **URLs are intentionally frozen**: `config.toml` sets `[slugify] paths = "off"` and `paths_keep_dates = true` so existing post URLs keep their `YYYY-MM-DD-slug` form. Don't rename posts or change these settings without adding redirects/aliases.
 
@@ -80,7 +80,7 @@ author = "tuxnode"
 
 ## Deployment
 
-Push to `master` triggers GitHub Actions → Zola build → deploy to GitHub Pages. No manual deploy steps.
+Push to `main` triggers GitHub Actions → Zola build → deploy to GitHub Pages. No manual deploy steps.
 
 ## Migration Note
 

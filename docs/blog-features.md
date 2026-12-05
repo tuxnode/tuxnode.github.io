@@ -74,7 +74,7 @@ Geek's Tech Base - 基于 Zola 的技术博客，专注于底层系统、计算�
 
 通过 GitHub Actions 自动化部署：
 
-1. 推送到 `master` 分支
+1. 推送到 `main` 分支
 2. 安装 Zola 0.23.6
 3. 构建站点（`zola build`）
 4. 部署到 GitHub Pages
