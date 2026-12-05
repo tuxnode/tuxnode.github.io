@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set home = get_section(path="_index.md") %}
+
+<div class="post-back">
+  <a href="{{ home.permalink }}">← Back</a>
+</div>
+
+<h1>{{ taxonomy.name }}</h1>
+
+<ul class="taxonomy-list">
+  {% for item in terms %}
+  <li>
+    <a href="{{ item.permalink }}">{{ item.name }}</a>
+    <span class="post-date">{{ item.page_count }}</span>
+  </li>
+  {% endfor %}
+</ul>
+
+{% endblock content %}

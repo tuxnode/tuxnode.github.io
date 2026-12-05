@@ -1,0 +1,106 @@
+/* Site-level additions on top of the still theme. */
+
+.site-header {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1.5rem 0.5rem 0;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.site-nav a {
+  color: var(--muted);
+  border-bottom: none;
+}
+
+.site-nav a:hover {
+  color: var(--text);
+}
+
+.site-footer {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 0.5rem 4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.site-footer a {
+  color: var(--muted);
+  border-bottom: none;
+}
+
+.site-footer a:hover {
+  color: var(--text);
+}
+
+.post-more {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+}
+
+.post-tags a {
+  color: var(--muted);
+  border-bottom: none;
+}
+
+.post-tags a:hover {
+  color: var(--text);
+}
+
+.post-comments {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+pre code {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+}
+
+@media (prefers-color-scheme: dark) {
+  code {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.taxonomy-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.taxonomy-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (min-width: 640px) {
+  .site-header {
+    padding-left: 5rem;
+    padding-right: 5rem;
+  }
+
+  .site-footer {
+    padding-left: 5rem;
+    padding-right: 5rem;
+  }
+}

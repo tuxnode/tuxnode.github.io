@@ -1,9 +1,14 @@
----
-title: "学习汇编之前必须掌握的硬件知识"
-date: 2026-10-01
-tags: ["assembly"]
-author: tuxnode
----
++++
+title = "学习汇编之前必须掌握的硬件知识"
+date = 2026-10-01
+path = "posts/2026-06-08-assembly_zh_cn"
+
+[taxonomies]
+tags = ["assembly"]
+
+[extra]
+author = "tuxnode"
++++
 
 # 摘要
 

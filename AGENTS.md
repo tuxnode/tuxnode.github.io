@@ -2,7 +2,7 @@
 
 ## What This Is
 
-Hugo-based personal blog (tuxnode.fun) focused on low-level systems, architecture, and security. Not an application — it's a content site with a theme.
+Zola-based personal blog (tuxnode.fun) focused on low-level systems, architecture, and security. Not an application — it's a content site with a theme.
 
 ## Essential Commands
 
@@ -10,39 +10,78 @@ Hugo-based personal blog (tuxnode.fun) focused on low-level systems, architectur
 # First-time setup (theme is a git submodule)
 git submodule update --init --recursive
 
-# Local dev server (http://localhost:1313)
-hugo server
+# Local dev server (http://127.0.0.1:1111)
+zola serve
 
 # Production build (what CI runs)
-hugo --gc --minify
+zola build
+
+# Internal link / template check (external links are handled by lychee)
+zola check --skip-external-links
 
 # Link check (what CI runs); needs lychee >= 0.24
 lychee --root-dir "$PWD/static" './content/**/*.md'
 ```
 
-**Hugo version**: 0.163.3 (extended). CI pins this version.
+**Zola version**: 0.23.6. CI pins this version in `.github/workflows/zola.yaml`.
 
 ## Key Gotchas
 
-- **Theme is a submodule**: `themes/digio-theme` must be initialized before build. If `hugo server` fails with missing theme, run `git submodule update --init --recursive`.
-- **CI removes theme content**: The workflow runs `rm -rf themes/digio-theme/content` before building — don't add content inside the theme dir.
-- **No lint/test/typecheck**: This is a blog. There are no code quality tools. Verify changes with `hugo server` and visual inspection. Link checking is the one exception: `.github/workflows/lychee.yaml`.
+- **Theme is a submodule**: `themes/still` must be initialized before build. If `zola build` fails with a missing theme, run `git submodule update --init --recursive`.
+- **Theme is upstream**: avoid editing `themes/still`. Site overrides live in `templates/`, `static/`, and `config.toml`.
+- **No lint/test/typecheck**: This is a blog. Verify changes with `zola build` (or `zola serve`) and visual inspection. `zola check --skip-external-links` and the lychee workflow are the closest thing to tests.
 - **Dead links go to issue #4**: Every push to `master` touching `content/`, `.lychee.toml` (plus any PR) runs lychee on `content/**/*.md` and overwrites the body of issue #4 with the current dead-link report. It never blocks the Pages deploy. 403/429 count as reachable (anti-bot / rate limiting), see `.lychee.toml`.
-- **`.hugo_build.lock`**: Ignored in git. Delete it if Hugo complains about stale locks.
+- **`.zola_build.lock`** is ignored in git. Delete it if Zola complains about a stale lock.
+- **URLs are intentionally frozen**: `config.toml` sets `[slugify] paths = "off"` and `paths_keep_dates = true` so existing post URLs keep their `YYYY-MM-DD-slug` form. Don't rename posts or change these settings without adding redirects/aliases.
 
 ## Content Structure
 
-- Posts live in `content/posts/` as Markdown with YAML frontmatter
+- Posts live in `content/posts/` as Markdown with TOML frontmatter (`+++`)
 - Filename convention: `YYYY-MM-DD-slug.md`
-- Required frontmatter fields: `title`, `date`, `tags` (array), `author`
-- Tags are the primary categorization (e.g., `libc`, `pwn`, `assembly`)
+- Required frontmatter fields: `title`, `date`
+- Tags use Zola taxonomies:
+
+```toml
++++
+title = "Post title"
+date = 2026-11-21
+
+[taxonomies]
+tags = ["cpp", "async"]
+
+[extra]
+author = "tuxnode"
++++
+```
+
+- `content/posts/_index.md` controls post sorting (`sort_by = "date"`).
+- `content/_index.md` is the homepage intro. The site's `templates/index.html` lists the latest posts below it.
+- Root pages `content/me.md` and `content/friends.md` render through `templates/page.html`.
+- If a post needs a URL that doesn't match the filename, set `path = "posts/..."` in frontmatter (see `2026-06-08-assembly_zh_CN.md`).
+
+## Templates & Assets
+
+- Site templates override the theme: `templates/base.html`, `index.html`, `page.html`, `taxonomy_list.html`, `taxonomy_single.html`.
+- `templates/index.xml` mirrors the Atom template so the old `/index.xml` feed URL keeps working alongside `/atom.xml`.
+- `templates/base.html` adds the top navigation, feeds, KaTeX, and the site footer around the theme layout.
+- `templates/page.html` adds tags and Giscus comments for posts.
+- `static/css/extra.css` holds site-specific styles (nav, tags, comments).
+- `static/js/math.js` initializes KaTeX auto-render.
+- `static/tags/io_uring/index.html` is a redirect for the old tag URL; leave it alone unless tag slugs change.
+
+## Configuration
+
+- Site config: `config.toml`
+- Theme: `still`
+- Taxonomies: `tags`
+- Giscus settings live under `[extra.giscus]`
+- Navigation links live under `[[extra.menu]]`
+- Syntax highlighting: `[markdown.highlighting] theme = "monokai"`
 
 ## Deployment
 
-Push to `master` triggers GitHub Actions → Hugo build → deploy to GitHub Pages. No manual deploy steps.
+Push to `master` triggers GitHub Actions → Zola build → deploy to GitHub Pages. No manual deploy steps.
 
-## Customization
+## Migration Note
 
-- Site config: `hugo.toml`
-- Custom styles: `static/css/custom.css`
-- Templates override theme via `layouts/` directory (already set up)
+This site was migrated from Hugo + digio-theme to Zola + still. Hugo-specific files (`hugo.toml`, `layouts/`, `archetypes/`, Hugo theme submodules) were removed. Post URLs, tags, Giscus config, and static assets were preserved where possible.

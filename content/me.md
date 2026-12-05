@@ -1,7 +1,7 @@
----
-title: "About Me"
-date: 2026-06-20
----
++++
+title = "About Me"
+date = 2026-06-20
++++
 
 TuxNode - a computer science student passionate about low-level systems, computer architecture, and security research. Free software enthusiast and Arch Linux user.
 

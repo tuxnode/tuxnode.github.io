@@ -1,9 +1,13 @@
----
-title: "bustub的多线程共享读锁设计"
-date: 2026-11-21
-tags: ["cpp", "datebase", "async", "design"]
-author: tuxnode
----
++++
+title = "bustub的多线程共享读锁设计"
+date = 2026-11-21
+
+[taxonomies]
+tags = ["cpp", "datebase", "async", "design"]
+
+[extra]
+author = "tuxnode"
++++
 
 ## TL;DR
 在做[bustub](https://github.com/cmu-db/bustub) 实验的[Project 1](https://15445.courses.cs.cmu.edu/spring2026/project1/)时，在实现`BufferPoolManager`时，就需要开始接触C++-17的并发编程。

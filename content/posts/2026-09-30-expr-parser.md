@@ -1,9 +1,13 @@
----
-title: "如何解析编程语言表达式"
-date: 2026-09-30
-tags: ["compiler", "pa"]
-author: tuxnode
----
++++
+title = "如何解析编程语言表达式"
+date = 2026-09-30
+
+[taxonomies]
+tags = ["compiler", "pa"]
+
+[extra]
+author = "tuxnode"
++++
 
 ## TL;DR
 

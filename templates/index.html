@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set date_format = config.extra.still_date_format | default(value="%Y-%m-%d") %}
+{% set posts = get_section(path="posts/_index.md") %}
+
+{% if section.content %}
+<article class="section-intro home-intro">
+  {{ section.content | safe }}
+</article>
+{% endif %}
+
+{% if posts.pages %}
+<section class="post-listing" aria-label="Posts">
+  {% for post in posts.pages %}
+  {% if loop.index <= 10 %}
+  <article class="post-card">
+    <h2 class="post-card-title">
+      <a href="{{ post.permalink }}">{{ post.title }}</a>
+    </h2>
+    {% if post.date %}
+    <div class="post-date">{{ post.date | date(format=date_format) }}</div>
+    {% endif %}
+    {% if post.summary %}
+    <p class="post-card-summary">{{ post.summary | striptags | safe }}</p>
+    {% endif %}
+  </article>
+  {% endif %}
+  {% endfor %}
+</section>
+
+<p class="post-more"><a href="{{ posts.permalink }}">All posts →</a></p>
+{% endif %}
+{% endblock content %}

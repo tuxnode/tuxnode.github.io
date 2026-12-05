@@ -1,9 +1,13 @@
----
-title: "axum 路由笔记：类型能管的和管不了的"
-date: 2026-11-06
-tags: ["rust", "axum", "web", "type-system", "design"]
-author: tuxnode
----
++++
+title = "axum 路由笔记：类型能管的和管不了的"
+date = 2026-11-06
+
+[taxonomies]
+tags = ["rust", "axum", "web", "type-system", "design"]
+
+[extra]
+author = "tuxnode"
++++
 
 ## TL;DR
 

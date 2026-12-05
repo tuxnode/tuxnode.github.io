@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+{% set date_format = config.extra.still_date_format | default(value="%Y-%m-%d") %}
+{% set show_author = config.extra.still_show_author | default(value=true) %}
+{% set home = get_section(path="_index.md") %}
+{% if page.ancestors %}
+  {% set current_section = get_section(path=page.ancestors | last) %}
+  {% set back_url = current_section.permalink %}
+{% else %}
+  {% set back_url = home.permalink %}
+{% endif %}
+
+<article class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+  </header>
+
+  <div class="post-content">
+    {{ page.content | safe }}
+  </div>
+
+  {% if page.taxonomies.tags %}
+  <div class="post-tags">
+    {% for tag in page.taxonomies.tags %}
+    <a href="{{ get_taxonomy_url(kind="tags", name=tag) }}">#{{ tag }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <footer class="post-footer">
+    {% if show_author %}
+    <div class="post-author">
+      —
+      {{ page.extra.author | default(value=config.author) }}
+      {% if page.extra.location %}
+      · {{ page.extra.location }}
+      {% endif %}
+    </div>
+    {% endif %}
+    {% if page.date %}
+    <div class="post-date">
+      {{ page.date | date(format=date_format) }}
+    </div>
+    {% endif %}
+    <div class="post-back">
+      <a href="{{ back_url }}">← Back</a>
+    </div>
+  </footer>
+
+  {% if page.ancestors | length > 1 and config.extra.giscus.repo %}
+  <div class="post-comments">
+    <script
+      src="https://giscus.app/client.js"
+      data-repo="{{ config.extra.giscus.repo }}"
+      data-repo-id="{{ config.extra.giscus.repo_id }}"
+      data-category="{{ config.extra.giscus.category }}"
+      data-category-id="{{ config.extra.giscus.category_id }}"
+      data-mapping="{{ config.extra.giscus.mapping | default(value="pathname") }}"
+      data-strict="{{ config.extra.giscus.strict | default(value="0") }}"
+      data-reactions-enabled="{{ config.extra.giscus.reactions_enabled | default(value="1") }}"
+      data-emit-metadata="{{ config.extra.giscus.emit_metadata | default(value="0") }}"
+      data-input-position="{{ config.extra.giscus.input_position | default(value="bottom") }}"
+      data-theme="{{ config.extra.giscus.theme | default(value="preferred_color_scheme") }}"
+      data-lang="zh-CN"
+      crossorigin="anonymous"
+      async
+    ></script>
+  </div>
+  {% endif %}
+</article>
+
+{% endblock content %}

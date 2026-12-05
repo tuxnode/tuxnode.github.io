@@ -1,9 +1,13 @@
----
-title: "动态调试xv6内核，复习OS知识"
-date: 2026-08-04
-tags: ["riscv", "pwn"]
-author: tuxnode
----
++++
+title = "动态调试xv6内核，复习OS知识"
+date = 2026-08-04
+
+[taxonomies]
+tags = ["riscv", "pwn"]
+
+[extra]
+author = "tuxnode"
++++
 
 ## TL;DR
 

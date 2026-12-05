@@ -1,9 +1,13 @@
----
-title: "个人博客"
-date: 2026-01-20
-tags: ["geek"]
-author: tuxnode
----
++++
+title = "个人博客"
+date = 2026-01-20
+
+[taxonomies]
+tags = ["geek"]
+
+[extra]
+author = "tuxnode"
++++
 
 # 关于
 

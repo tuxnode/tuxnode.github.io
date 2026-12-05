@@ -1,0 +1,56 @@
+base_url = "https://tuxnode.fun/"
+title = "Geek's Tech Base"
+description = "Low-level systems, computer architecture, and security research."
+author = "tuxnode"
+default_language = "zh-CN"
+
+theme = "still"
+compile_sass = true
+build_search_index = false
+generate_feeds = true
+feed_filenames = ["atom.xml", "index.xml"]
+
+taxonomies = [{ name = "tags" }]
+
+[markdown.highlighting]
+theme = "monokai"
+
+[extra]
+still_date_format = "%Y-%m-%d"
+still_show_author = true
+
+[[extra.menu]]
+name = "home"
+url = "/"
+
+[[extra.menu]]
+name = "posts"
+url = "/posts/"
+
+[[extra.menu]]
+name = "me"
+url = "/me/"
+
+[[extra.menu]]
+name = "friends"
+url = "/friends/"
+
+[[extra.menu]]
+name = "tags"
+url = "/tags/"
+
+[extra.giscus]
+repo = "tuxnode/tuxnode.github.io"
+repo_id = "R_kgDOSubkiQ"
+category = "Announcements"
+category_id = "DIC_kwDOSubkic4C_i3n"
+mapping = "pathname"
+strict = "1"
+reactions_enabled = "1"
+emit_metadata = "0"
+input_position = "bottom"
+theme = "preferred_color_scheme"
+
+[slugify]
+paths = "off"
+paths_keep_dates = true

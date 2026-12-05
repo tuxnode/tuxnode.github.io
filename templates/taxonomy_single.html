@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set date_format = config.extra.still_date_format | default(value="%Y-%m-%d") %}
+
+<div class="post-back">
+  <a href="{{ config.base_url | safe }}tags/">← All tags</a>
+</div>
+
+<h1>#{{ term.name }}</h1>
+
+<ul class="post-list">
+  {% for post in term.pages %}
+  <li>
+    <a href="{{ post.permalink }}">{{ post.title }}</a>
+    {% if post.date %}
+    <span class="post-date">{{ post.date | date(format=date_format) }}</span>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+
+{% endblock content %}
