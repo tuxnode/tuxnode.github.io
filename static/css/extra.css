@@ -4,6 +4,11 @@
   --content-width: 960px;
 }
 
+/* Make link underlines easier to see. */
+a {
+  border-bottom-color: var(--muted);
+}
+
 /* Widen the reading column while keeping paragraphs comfortable. */
 body {
   max-width: var(--content-width);
