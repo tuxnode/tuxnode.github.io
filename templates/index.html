@@ -15,9 +15,18 @@
   {% for post in posts.pages %}
   {% if loop.index <= 10 %}
   <article class="post-card">
-    <h2 class="post-card-title">
-      <a href="{{ post.permalink }}">{{ post.title }}</a>
-    </h2>
+    <div class="post-card-header">
+      <h2 class="post-card-title">
+        <a href="{{ post.permalink }}">{{ post.title }}</a>
+      </h2>
+      {% if post.taxonomies.tags %}
+      <span class="post-tags-inline">
+        {% for tag in post.taxonomies.tags %}
+        <a class="post-tag" href="{{ get_taxonomy_url(kind="tags", name=tag) }}">#{{ tag }}</a>
+        {% endfor %}
+      </span>
+      {% endif %}
+    </div>
     {% if post.date %}
     <div class="post-date">{{ post.date | date(format=date_format) }}</div>
     {% endif %}

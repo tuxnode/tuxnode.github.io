@@ -57,6 +57,47 @@ body {
   font-size: 0.9rem;
 }
 
+.post-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+}
+
+.post-card-header .post-card-title {
+  margin: 0;
+}
+
+.post-list-header {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.65rem;
+  margin-right: 0.5rem;
+}
+
+.post-tags-inline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.45rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.post-tag {
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.1rem 0.45rem;
+  white-space: nowrap;
+}
+
+.post-tag:hover {
+  color: var(--text);
+  border-color: var(--muted);
+}
+
 .post-tags {
   display: flex;
   flex-wrap: wrap;

@@ -12,7 +12,16 @@
 <ul class="post-list">
   {% for post in term.pages %}
   <li>
-    <a href="{{ post.permalink }}">{{ post.title }}</a>
+    <span class="post-list-header">
+      <a href="{{ post.permalink }}">{{ post.title }}</a>
+      {% if post.taxonomies.tags %}
+      <span class="post-tags-inline">
+        {% for tag in post.taxonomies.tags %}
+        <a class="post-tag" href="{{ get_taxonomy_url(kind="tags", name=tag) }}">#{{ tag }}</a>
+        {% endfor %}
+      </span>
+      {% endif %}
+    </span>
     {% if post.date %}
     <span class="post-date">{{ post.date | date(format=date_format) }}</span>
     {% endif %}
