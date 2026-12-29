@@ -3,7 +3,7 @@ title = "OpenContainer: OCI 和 进程隔离"
 date = 2026-12-23
 
 [taxonomies]
-tags = ["Container", "syscall", "kernel"]
+tags = ["container", "syscall", "kernel"]
 
 [extra]
 author = "tuxnode"
