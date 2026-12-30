@@ -80,6 +80,13 @@
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
     <script defer src="{{ get_url(path="js/math.js", trailing_slash=false) }}"></script>
 
+    <!-- Diagrams (Mermaid), only on pages that contain a mermaid code block -->
+    {% if page %}
+      {% if "mermaid" in page.content %}
+        <script type="module" src="{{ get_url(path="js/mermaid.js", trailing_slash=false) }}"></script>
+      {% endif %}
+    {% endif %}
+
     {% if config.generate_feeds %}
       {% set feed_file = config.feed_filenames | first | default(value="atom.xml") %}
       <link

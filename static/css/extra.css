@@ -163,6 +163,18 @@ pre code {
   }
 }
 
+/* Mermaid diagrams rendered from ```mermaid code blocks. */
+.post-content .mermaid {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.post-content .mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
 .taxonomy-list {
   list-style: none;
   padding-left: 0;
